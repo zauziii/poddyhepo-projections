@@ -7,15 +7,46 @@ The package originates from the PoDDy-HePo project, "Projections of the burden
 of disease and disability in Finland - health policy prospects". Its functions
 provide the health-indicator projection workflow used in that setting.
 
-Previously named `csprojections`, this **1.1.0 development upgrade** retains the six `PoDDyHePo*` function names
-and repairs the workflow in the supplied 1.0.0 source snapshot. It has not been
-published to CRAN or pushed to GitHub. Read `NEWS.md` before comparing results
-with the earlier version: model selection, population allocation, factor
-handling and confidence intervals have intentional corrections.
+Previously named `csprojections`, `poddyhepo` retains the six `PoDDyHePo*`
+function names. Version 1.1.0 corrects model selection, population allocation,
+factor handling and confidence intervals; see [NEWS.md](NEWS.md) before
+comparing results with earlier versions.
 
-## Install the supplied source archive
+## Related publications
 
-In R, first install the dependencies, then choose the supplied `.tar.gz` file:
+**Application study.** The original PoDDy-HePo software is cited in this study,
+which projects six non-communicable disease risk factors in Finland to 2040
+using repeated health examination surveys and multiple imputation.
+
+Tolonen H, Reinikainen J, Zhou Z, Härkänen T, Männistö S, Jousilahti P,
+Paalanen L, Lundqvist A, Laatikainen T (2023).
+[Development of non-communicable disease risk factors in Finland: projections up to 2040](https://doi.org/10.1177/14034948221110025).
+*Scandinavian Journal of Public Health*, 51(8), 1231–1238.
+
+**Projection method.** The methodological background is described in:
+
+Reinikainen J, Härkänen T, Tolonen H (2023).
+[Projections for obesity, smoking and hypertension based on multiple imputation](https://doi.org/10.1177/14034948211061014).
+*Scandinavian Journal of Public Health*, 51(6), 829–834.
+
+For the software citation, run `citation("poddyhepo")` in R.
+
+## Installation
+
+Install the current development version from GitHub:
+
+```r
+install.packages("remotes")
+remotes::install_github("zauziii/poddyhepo")
+library(poddyhepo)
+```
+
+To install the tagged 1.1.0 release instead, use
+`remotes::install_github("zauziii/poddyhepo@1.1.0")`.
+
+Alternatively, download `poddyhepo_1.1.0.tar.gz` from
+[GitHub Releases](https://github.com/zauziii/poddyhepo/releases), install the
+dependencies, and select the downloaded source archive:
 
 ```r
 install.packages(c("mice", "ggplot2", "nnet", "rlang"))
@@ -23,10 +54,9 @@ install.packages(file.choose(), repos = NULL, type = "source")
 library(poddyhepo)
 ```
 
-Alternatively, unpack the developer ZIP, open a terminal in its parent folder,
-and run `R CMD INSTALL poddyhepo`. The package contains no compiled code.
-R >= 4.1.0 and ggplot2 >= 3.4.0 are required. There is no need to attach
-`splines`, `dplyr`, or `mice` to use the six functions.
+The package contains no compiled code. R >= 4.1.0 and ggplot2 >= 3.4.0 are
+required. There is no need to attach `splines`, `dplyr`, or `mice` to use
+the six functions.
 
 ## A complete example
 
@@ -200,6 +230,8 @@ The original MIT-licensed MIWilson implementation is acknowledged in `inst/NOTIC
 
 ## Development checks
 
+From the parent directory of a repository checkout named `poddyhepo`, run:
+
 ```r
 install.packages(c("testthat", "roxygen2"))
 testthat::test_local("poddyhepo")
@@ -211,14 +243,13 @@ R CMD build poddyhepo
 R CMD check --no-manual poddyhepo_1.1.0.tar.gz
 ```
 
-The developer ZIP includes a GitHub Actions configuration to run package checks
-on Linux, Windows and macOS when added to a repository. Those hosted checks
-have not been run as part of this local upgrade.
+The [GitHub Actions workflow](https://github.com/zauziii/poddyhepo/actions/workflows/R-CMD-check.yaml)
+is configured to check the package on Linux, Windows and macOS.
 
 ## Acknowledgement
 
 The original R code was developed in the Projections of the burden of disease
 and disability in Finland – health policy prospects (PoDDy-HePo) project,
-funded by the Academy of Finland, grant 307907 (2017–2021). Existing authorship,
-GPL-3 licensing and the all-versions Zenodo DOI are retained; placeholder
-`et al` entries have been removed from machine-readable author metadata.
+funded by the Academy of Finland, grant 307907 (2017–2021). The package is
+licensed under GPL-3. For archived software releases, see the
+[Zenodo concept DOI](https://doi.org/10.5281/zenodo.6333982).
