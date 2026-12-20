@@ -1,4 +1,4 @@
-# poddyhepo: Population Health Projections for the PoDDy-HePo Project
+# PoDDy-HePo: Population Health Projections Using Multiple Imputation
 
 Project health indicator prevalences from repeated cross-sectional surveys and
 age-sex population forecasts using chained-equations multiple imputation.
@@ -37,16 +37,17 @@ Install the current development version from GitHub:
 
 ```r
 install.packages("remotes")
-remotes::install_github("zauziii/poddyhepo")
+remotes::install_github("zauziii/poddyhepo-projections")
 library(poddyhepo)
 ```
 
 To install the tagged 1.1.0 release instead, use
-`remotes::install_github("zauziii/poddyhepo@1.1.0")`.
+`remotes::install_github("zauziii/poddyhepo-projections@1.1.0")`.
 
-Alternatively, download `poddyhepo_1.1.0.tar.gz` from
-[GitHub Releases](https://github.com/zauziii/poddyhepo/releases), install the
-dependencies, and select the downloaded source archive:
+The [1.1.0 release page](https://github.com/zauziii/poddyhepo-projections/releases/tag/1.1.0)
+provides source snapshots in ZIP and tar.gz formats. To install a locally built
+R package, first run `R CMD build` as shown in [Development checks](#development-checks).
+Then run the commands below and select `poddyhepo_1.1.0.tar.gz` when prompted.
 
 ```r
 install.packages(c("mice", "ggplot2", "nnet", "rlang"))
@@ -230,20 +231,20 @@ The original MIT-licensed MIWilson implementation is acknowledged in `inst/NOTIC
 
 ## Development checks
 
-From the parent directory of a repository checkout named `poddyhepo`, run:
+Run these commands from the parent directory of the `poddyhepo-projections` checkout.
 
 ```r
 install.packages(c("testthat", "roxygen2"))
-testthat::test_local("poddyhepo")
-roxygen2::roxygenise("poddyhepo")
+testthat::test_local("poddyhepo-projections")
+roxygen2::roxygenise("poddyhepo-projections")
 ```
 
 ```sh
-R CMD build poddyhepo
+R CMD build poddyhepo-projections
 R CMD check --no-manual poddyhepo_1.1.0.tar.gz
 ```
 
-The [GitHub Actions workflow](https://github.com/zauziii/poddyhepo/actions/workflows/R-CMD-check.yaml)
+The [GitHub Actions workflow](https://github.com/zauziii/poddyhepo-projections/actions/workflows/R-CMD-check.yaml)
 is configured to check the package on Linux, Windows and macOS.
 
 ## Acknowledgement
